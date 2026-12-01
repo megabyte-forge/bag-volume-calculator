@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="평평한 직사각형 봉투, 비닐봉지, 티백, 방석의 최대 부피를 추정하고 다양한 단위로 환산합니다.">
+<title>봉투 부피 계산기 | Bag Volume Calculator</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--text:#172332;--muted:#586677;--line:#dce3eb;--accent:#145d72;--soft:#eaf4f6;--warn:#875016}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}main{max-width:880px;margin:0 auto;padding:38px 20px 50px}header{margin-bottom:24px}h1{font-size:clamp(25px,5vw,35px);line-height:1.3;letter-spacing:-.04em;margin:4px 0 6px}h2{font-size:18px;margin:0 0 14px}p{margin:0 0 10px}.muted,small{color:var(--muted)}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:14px}.inputs,.results{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;font-weight:650;margin-bottom:6px}.inputrow{display:flex;gap:6px}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:9px 11px}input{width:100%;min-width:0;font-variant-numeric:tabular-nums}select{max-width:100%;cursor:pointer}button{cursor:pointer}input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}.toolbar label{font-size:14px}.toolbar select{margin-left:6px}.result{border:1px solid var(--line);border-radius:12px;padding:17px;min-width:0}.result h3{font-size:16px;margin:0}.result .value{font-size:clamp(23px,5vw,34px);color:var(--accent);font-weight:750;line-height:1.2;margin-top:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.result .unit{font-size:16px;font-weight:550}.diagram{display:block;width:100%;height:104px;margin:8px auto;color:var(--muted)}.notice{color:var(--warn);font-size:14px;margin-top:12px}.notice:empty{display:none}.hint{font-size:13px;margin-top:8px}details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}summary{cursor:pointer;font-weight:650}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;margin-top:12px}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:650}a{color:var(--accent)}.formula{font-family:ui-monospace,monospace;overflow-wrap:anywhere;font-size:13px;background:var(--soft);padding:10px;border-radius:8px;margin:8px 0 14px}footer{font-size:13px;color:var(--muted)}@media(max-width:560px){main{padding:22px 12px}.panel{padding:16px}.inputs{grid-template-columns:1fr}.results{gap:8px}.result{padding:11px}.result h3{font-size:14px}.diagram{height:85px}th,td{font-size:12px}}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111820;--panel:#1b2530;--text:#e6edf5;--muted:#a7b4c3;--line:#374553;--accent:#82d5e4;--soft:#223b44;--warn:#f5c182}}
+</style>
+</head>
+<body><main>
+<header><div class="eyebrow">BAG VOLUME CALCULATOR · v1.0.0</div><h1>봉투 부피 계산기</h1><p class="muted">평평한 직사각형 봉투의 최대 부피를 추정합니다.</p></header>
+<section class="panel" aria-labelledby="dimensions"><h2 id="dimensions">1. 봉투 크기</h2><div class="inputs">
+<div class="field"><label for="width">가로 w (개방부 길이)</label><div class="inputrow"><input type="number" id="width" min="0" step="any" value="40" inputmode="decimal"><select id="widthUnit" aria-label="가로 단위"></select></div></div>
+<div class="field"><label for="height">세로 h (깊이)</label><div class="inputrow"><input type="number" id="height" min="0" step="any" value="49" inputmode="decimal"><select id="heightUnit" aria-label="세로 단위"></select></div></div></div>
+<p class="muted hint">접합부나 묶을 부분을 제외한 유효 길이를 입력하세요. 단위를 바꾸면 입력 숫자는 유지되고 새 단위로 해석됩니다.</p>
+<div class="toolbar"><label for="outUnit">결과 단위 <select id="outUnit"></select></label><button id="reset" type="button">초기화</button></div></section>
+<section class="panel" aria-labelledby="resultHeading"><h2 id="resultHeading">2. 예상 최대 부피</h2><div class="results" aria-live="polite" aria-atomic="true">
+<div class="result"><h3>4면 밀폐형</h3><small>방석 · 티백 · 쿠션</small><svg class="diagram" viewBox="0 0 150 112" role="img" aria-label="사방이 막힌 직사각형 봉투"><rect x="42" y="8" width="66" height="82" rx="2" fill="var(--soft)" stroke="currentColor" stroke-width="2.5"/><rect x="47" y="13" width="56" height="72" rx="2" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/><path d="M42 100H108M42 96v8M108 96v8M117 8V90M113 8h8M113 90h8" stroke="currentColor" fill="none"/><text x="75" y="111" text-anchor="middle" font-size="10" fill="currentColor">w</text><text x="126" y="52" font-size="10" fill="currentColor">h</text></svg><div class="value" id="sealedValue">—</div></div>
+<div class="result"><h3>3면 밀폐형</h3><small>비닐봉투 · 종량제 봉투</small><svg class="diagram" viewBox="0 0 150 112" role="img" aria-label="윗면이 열린 직사각형 봉투"><rect x="42" y="8" width="66" height="82" fill="var(--soft)"/><path d="M42 8V90H108V8" stroke="currentColor" fill="none" stroke-width="2.5"/><path d="M42 8H108" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="2"/><path d="M42 100H108M42 96v8M108 96v8M117 8V90M113 8h8M113 90h8" stroke="currentColor" fill="none"/><text x="75" y="111" text-anchor="middle" font-size="10" fill="currentColor">w</text><text x="126" y="52" font-size="10" fill="currentColor">h</text></svg><div class="value" id="openValue">—</div></div></div>
+<p id="warning" class="notice" role="status"></p><p class="muted hint">이론적 근사치입니다. 재질, 접합부, 바닥 모양 및 묶음 여유에 따라 실제 용량은 달라질 수 있습니다.</p>
+<details><summary>전체 단위 환산표</summary><table><thead><tr><th scope="col">단위</th><th scope="col">4면 밀폐형</th><th scope="col">3면 밀폐형</th></tr></thead><tbody id="conversionRows"></tbody></table></details></section>
+<section class="panel"><h2>3. 계산 원리와 출처</h2><p>늘어나지 않고 휘어지는 두 장의 직사각형 재질을 가정합니다. 4면 밀폐형은 짧은 변을 w로 사용하고, 3면 밀폐형은 개방부를 w로 사용합니다.</p><details><summary>근사식 및 참고 자료</summary><p>4면 밀폐형</p><div class="formula">V = w³ × (h / (πw) − 0.142 × (1 − 10^(−h/w)))</div><p>3면 밀폐형</p><div class="formula">V = w³ × (h / (πw) − 0.071 × (1 − 10^(−2h/w)))</div><p class="muted">3면 밀폐형 식은 단순한 바닥 구조를 가정하는 거친 근사식입니다. 밑면 거싯, 손잡이, 별도의 입체 바닥을 가진 봉투에는 적합하지 않을 수 있습니다.</p><p><a href="https://en.wikipedia.org/wiki/Paper_bag_problem">Paper bag problem — Wikipedia</a> · <a href="https://my-wikipedia.tistory.com/463">기존 계산기 소개</a> · <a href="https://docs.google.com/spreadsheets/d/1pgnsdHzmJK7H9065eQNtsKORI9lIMmx9bmQ-hVMcZMU/edit">기존 스프레드시트</a></p></details></section>
+<footer>브라우저 내부 계산 · 서버 전송 없음 · 외부 라이브러리 없음</footer>
+</main><script>
+'use strict';
+// Conversion factors: input lengths in cm; output volumes in cm³ (mL).
+const LENGTH = {mm:0.1,cm:1,m:100,in:2.54,ft:30.48,yd:91.44};
+const VOLUME = [
+ ['L','L',1000],['mL','mL (cc, cm³)',1],['mm3','mm³',0.001],['dm3','dm³',1000],['m3','m³',1000000],['in3','in³',2.54**3],['ft3','ft³',30.48**3],['yd3','yd³',91.44**3],['galUS','gal (US)',3785.411784],['qtUS','qt (US)',946.352946],['ptUS','pt (US)',473.176473],['flozUS','fl oz (US)',29.5735295625],['galUK','gal (UK)',4546.09],['flozUK','fl oz (UK)',28.4130625]
+];
+function estimate(w,h,sealed){
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
+ if(sealed&&w>h)[w,h]=[h,w];
+ const r=h/w, k=sealed?0.142:0.071, n=sealed?1:2;
+ const v=w*w*(h/Math.PI-w*k*(-Math.expm1(-n*r*Math.LN10)));
+ return Number.isFinite(v)&&v>0?v:null;
+}
+function format(v){
+ if(v===null||!Number.isFinite(v))return '—';
+ if(v!==0&&(Math.abs(v)<0.001||Math.abs(v)>=1e12))return v.toExponential(5);
+ return new Intl.NumberFormat('ko-KR',{maximumSignificantDigits:7}).format(v);
+}
+const $=id=>document.getElementById(id);
+for(const id of ['widthUnit','heightUnit'])for(const name of Object.keys(LENGTH))$(id).add(new Option(name,name));
+for(const [key,label] of VOLUME)$('outUnit').add(new Option(label,key));
+function render(){
+ const w=$('width').valueAsNumber*LENGTH[$('widthUnit').value];
+ const h=$('height').valueAsNumber*LENGTH[$('heightUnit').value];
+ const closed=estimate(w,h,true),open=estimate(w,h,false);
+ const valid=Number.isFinite(w)&&Number.isFinite(h)&&w>0&&h>0;
+ const warnings=[];
+ if(!valid)warnings.push('가로와 세로에 0보다 큰 유한한 숫자를 입력하세요.');
+ else {if(w>h)warnings.push('가로가 세로보다 깁니다. 4면형은 짧은 변을 w로 자동 적용하며, 3면형은 개방부를 유지하므로 결과 신뢰도가 낮을 수 있습니다.');if(closed===null||open===null)warnings.push('계산 가능한 숫자 범위를 벗어났습니다.');}
+ $('warning').textContent=warnings.join(' ');
+ const [,label,factor]=VOLUME.find(([key])=>key===$('outUnit').value);
+ for(const [id,v] of [['sealedValue',closed],['openValue',open]]){
+ const out=$(id);out.textContent=format(v===null?null:v/factor);
+ if(v!==null&&Number.isFinite(v/factor)){const unit=document.createElement('span');unit.className='unit';unit.textContent=' '+label;out.append(unit);}
+ }
+ const rows=document.createDocumentFragment();
+ for(const [,name,factor] of VOLUME){const tr=document.createElement('tr');for(const value of [name,format(closed===null?null:closed/factor),format(open===null?null:open/factor)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}rows.append(tr);}
+ $('conversionRows').replaceChildren(rows);
+}
+function reset(){ $('width').value=40;$('height').value=49;$('widthUnit').value='cm';$('heightUnit').value='cm';$('outUnit').value='L';render(); }
+for(const id of ['width','height','widthUnit','heightUnit','outUnit'])$(id).addEventListener('input',render);
+$('reset').addEventListener('click',reset);reset();
+</script></body></html>
